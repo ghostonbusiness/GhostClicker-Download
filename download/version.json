@@ -1,0 +1,25 @@
+{
+ "version": "1.4.0",
+ "files": {
+  "mac-arm64.dmg": {
+   "name": "GhostClicker-Mac-AppleChip.dmg",
+   "version": "1.4.0",
+   "mb": 3.3
+  },
+  "mac-x64.dmg": {
+   "name": "GhostClicker-Mac-Intel.dmg",
+   "version": "1.4.0",
+   "mb": 3.5
+  },
+  "portable.zip": {
+   "name": "GhostClicker-Windows-Portable.zip",
+   "version": "1.4.0",
+   "mb": 2.6
+  },
+  "win-x64.exe": {
+   "name": "GhostClicker-Windows-Setup.exe",
+   "version": "1.4.0",
+   "mb": 2.4
+  }
+ }
+}
