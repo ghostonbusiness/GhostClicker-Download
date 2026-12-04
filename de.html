@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://dturpxoagnqdjpcufboi.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GhostClicker – Autoclicker für Roblox-Simulatoren · Windows &amp; Mac</title>
+<meta name="description" content="Kostenloser Autoclicker für Roblox-Simulatoren: bis 1000 Klicks pro Sekunde, Anti-AFK, Auto-Taste E, Makros für Eier und Rebirths. Windows &amp; Mac, nur 3 MB, ohne Account." />
+<meta name="theme-color" content="#0c0d0f" />
+<meta property="og:title" content="GhostClicker – Autoclicker &amp; Makro-Recorder" />
+<meta property="og:description" content="Bis 1000 Klicks/s, Makros mit exaktem Timing, Hotkeys überall. Kostenlos für Windows &amp; Mac." />
+<meta property="og:image" content="https://ghostclicker.at/img/og.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" hreflang="en" href="index.html" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- Ladebildschirm: Klick-Signal bootet → 1000 CPS → Geist → Kreis öffnet die Seite -->
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas id="introCv"></canvas>
+  <div class="intro-brand" id="introBrand">
+    <svg class="intro-ghost" viewBox="0 0 32 32"><path d="M6.5 13C6.5 7.4 10 3 16 3s9.5 4.4 9.5 10v13.5a2.375 2.2 0 0 1-4.75 0a2.375 2.2 0 0 1-4.75 0a2.375 2.2 0 0 1-4.75 0a2.375 2.2 0 0 1-4.75 0z"/><rect class="eye" x="11.4" y="10.5" width="2.6" height="4.6" rx="1.3"/><rect class="eye" x="18" y="10.5" width="2.6" height="4.6" rx="1.3"/></svg>
+    <div class="intro-word" id="introWord" data-text="GHOSTCLICKER">GHOSTCLICKER</div>
+  </div>
+  <div class="intro-n mono"><b id="introN">0000</b><span>CPS</span><i id="introSkip">Klick zum Überspringen</i></div>
+</div>
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <a class="logo" href="#top"><img src="img/icon.webp" alt="" width="34" height="34" /><span>Ghost<em>Clicker</em></span></a>
+  <nav><a href="#extras" class="new">Neu</a><a href="#tour">So geht's</a><a href="#roblox">Roblox</a><a href="#features">Funktionen</a><a href="#test">CPS-Test</a><a href="#rangliste">Rangliste</a><a href="#faq">Fragen</a></nav>
+  <a class="lang mono" href="index.html" hreflang="en">EN</a>
+  <a class="btn sm acc magnetic" id="dlNav" href="#alle">Download</a>
+</header>
+
+<main id="top">
+  <!-- ═════ Hero ═════ -->
+  <section class="hero">
+    <canvas class="field" id="field"></canvas>
+    <div class="hero-txt">
+      <p class="eyebrow mono"><i></i><span class="decode" data-text="KEIN NORMALER AUTOCLICKER · WIN & MAC">KEIN NORMALER AUTOCLICKER · WIN & MAC</span></p>
+      <h1 class="split">Grinde, <span class="hl">während du schläfst.</span></h1>
+      <p class="lead">Bis zu 1000 Klicks pro Sekunde, Makros für Eier und Rebirths, Anti-AFK gegen den 20-Minuten-Kick – und alles nach deinem Gefühl: Farben, Look, Tasten, Tempo. Mach ihn zu deinem.</p>
+      <div class="tint" id="tint"><span class="mono">Probier’s:</span><button data-c="#a274ff" class="on" aria-label="Violett"></button><button data-c="#d4ff3a" aria-label="Volt"></button><button data-c="#ff7a3d" aria-label="Glut"></button><button data-c="#3fd8ff" aria-label="Ion"></button><button data-c="#ff5fa2" aria-label="Pink"></button></div>
+      <div class="cta" id="download">
+        <a class="btn acc big magnetic" id="dlMain" href="#alle"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span><b id="dlMainLbl">Kostenlos laden</b><small class="mono" id="dlMainSub">Windows · macOS</small></span></a>
+      </div>
+      <p class="dl-alt mono" id="dlAlt"><a href="#alle">Alle Systeme ↓</a></p>
+      <p class="counts mono" id="counts" hidden><i></i><b id="cViews">0</b><span>Besuche</span><em>·</em><b id="cDl">0</b><span>Downloads</span></p>
+      <p class="meta mono"><span id="ver">v1.3.0</span> · ohne Account · kein Tracking · made by GhostGamesDEV</p>
+    </div>
+    <div class="scene" id="scene">
+      <div class="live mono" id="live"><i></i><span>KLICKT</span><b id="liveN">0</b><small>Klicks</small></div>
+    </div>
+    <a class="scroll-hint mono" href="#tour">scrollen</a>
+  </section>
+
+  <!-- ═════ Laufband ═════ -->
+  <div class="marquee" aria-hidden="true"><div class="mq-track">
+    <span>1000 CPS</span><i></i><span>Anti-AFK</span><i></i><span>Tap-Simulatoren</span><i></i><span>Auto-Taste E</span><i></i><span>Eier öffnen</span><i></i><span>Rebirth-Schleifen</span><i></i><span>+1-Spiele</span><i></i><span>Über Nacht farmen</span><i></i><span>Nur 3 MB</span><i></i>
+    <span>1000 CPS</span><i></i><span>Anti-AFK</span><i></i><span>Tap-Simulatoren</span><i></i><span>Auto-Taste E</span><i></i><span>Eier öffnen</span><i></i><span>Rebirth-Schleifen</span><i></i><span>+1-Spiele</span><i></i><span>Über Nacht farmen</span><i></i><span>Nur 3 MB</span><i></i>
+  </div></div>
+
+  <!-- ═════ Erklär-Video (echte Aufnahme) ═════ -->
+  <section class="tour" id="tour">
+    <p class="tag mono">SO FUNKTIONIERT'S · ECHTE AUFNAHME IN SABER SIMULATOR</p>
+    <h2 class="split">Eine Minute. <span class="hl">Alles gezeigt.</span></h2>
+    <div class="tv vid paused" id="tv">
+      <video id="vid" src="promo/ghostclicker-explainer-de.mp4" poster="promo/explainer-poster-de.jpg" muted playsinline preload="metadata" aria-label="GhostClicker Erklärvideo"></video>
+      <button class="tv-big" id="tvBig" aria-label="Abspielen"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <div class="tv-bar"><button class="tv-play" id="tvPlay" aria-label="Abspielen"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+        <div class="tv-chap" id="tvChap"><span>Intro</span><span>Tempo</span><span>Hotkey</span><span>Makro aufnehmen</span><span>Bearbeiten</span><span>Roblox</span><span>Download</span></div>
+        <button class="tv-fs" id="tvFs" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    </div>
+    <ol class="tour-steps">
+      <li><b>Tempo wählen</b><span>1 bis 1000 Klicks pro Sekunde, Hotkey, Maustaste, Ziel.</span></li>
+      <li><b>Hotkey drücken</b><span>Klickt sofort im Spiel. Nochmal drücken stoppt.</span></li>
+      <li><b>Makro aufnehmen</b><span>Einmal vormachen, jeden Schritt anpassen, endlos abspielen.</span></li>
+    </ol>
+  </section>
+
+  <!-- ═════ App kippt beim Scrollen in Position ═════ -->
+  <section class="reveal3d" id="app">
+    <div class="r3-sticky">
+      <h2 class="r3-title">Eine App. <span class="dim">Alles im Griff.</span></h2>
+      <div class="r3-stage">
+        <div class="r3-screen" id="r3"><img src="img/clicker-de.webp" alt="GhostClicker App" width="1040" height="700" /></div>
+        <img class="r3-hud" id="r3hud" src="img/hud-click-de.webp" alt="" width="380" height="84" />
+        <div class="r3-tag t1 mono" data-at=".45">Hotkey überall · F6</div>
+        <div class="r3-tag t2 mono" data-at=".6">bis 1000 Klicks / s</div>
+        <div class="r3-tag t3 mono" data-at=".75">Ein / Aus mit einem Klick</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ Neu: vier Extras – Kino-Scroll (bleibt stehen, Kapitel wechseln beim Scrollen) ═════ -->
+  <section class="xs" id="extras">
+    <div class="xs-sticky">
+      <div class="xs-copy">
+        <p class="eyebrow mono">NEU IN 1.6 · VIER EXTRAS</p>
+        <div class="xs-chaps">
+          <article class="xs-ch on" data-i="0"><b class="xs-n mono">01</b><h3>Mehrere Punkte.</h3><p>Klick die Stellen der Reihe nach an – Ei, Upgrade, Rebirth. GhostClicker klickt sie reihum ab, so schnell du willst.</p></article>
+          <article class="xs-ch" data-i="1"><b class="xs-n mono">02</b><h3>Farb-Auslöser.</h3><p>Wartet, bis ein Knopf aufleuchtet – und klickt erst dann. Kein Klick ins Leere, kein Babysitten.</p></article>
+          <article class="xs-ch" data-i="2"><b class="xs-n mono">03</b><h3>Zeitplan.</h3><p>„Starte um 18:00.“ Auf Wunsch jeden Tag. GhostClicker wartet versteckt und legt pünktlich los.</p></article>
+          <article class="xs-ch" data-i="3"><b class="xs-n mono">04</b><h3>Profil von selbst.</h3><p>Einmal zeigen, welches Spiel dazugehört. Ab dann lädt das passende Profil, sobald das Spiel vorne ist.</p></article>
+        </div>
+        <div class="xs-bar"><i></i><i></i><i></i><i></i></div>
+        <p class="xs-hint mono">Jedes Extra: ein Klick an, ein Klick aus.</p>
+      </div>
+      <div class="xs-stage" aria-hidden="true">
+        <div class="xs-win">
+          <div class="xs-top"><span></span><span></span><span></span><em class="mono" id="xsTitle">Pet Simulator</em></div>
+          <!-- 1 Mehrere Punkte -->
+          <div class="xs-scene s0 on">
+            <div class="xs-btn b1">EI ÖFFNEN</div><div class="xs-btn b2">UPGRADE</div><div class="xs-btn b3">REBIRTH</div><div class="xs-btn b4">SAMMELN</div>
+            <div class="xs-ring"><i>1</i></div>
+          </div>
+          <!-- 2 Farb-Auslöser -->
+          <div class="xs-scene s1">
+            <div class="xs-big"><span>BOSS BEREIT</span></div>
+            <div class="xs-probe"><i></i><b class="mono">wartet …</b></div>
+            <div class="xs-plus"><i>+1</i><i>+1</i><i>+1</i></div>
+          </div>
+          <!-- 3 Zeitplan -->
+          <div class="xs-scene s2">
+            <div class="xs-clock"><i class="h"></i><i class="m"></i><b class="mono">18:00</b></div>
+            <div class="xs-go mono">START</div>
+          </div>
+          <!-- 4 Auto-Profil -->
+          <div class="xs-scene s3">
+            <div class="xs-apps"><span class="a1">Discord</span><span class="a2">Roblox</span><span class="a3">Browser</span></div>
+            <div class="xs-prof"><small class="mono">PROFIL</small><b>Eigene Einstellung</b><b>Pet Sim · 25/s</b></div>
+          </div>
+        </div>
+        <div class="xs-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ Erklär-Video ═════ -->
+  <!-- ═════ Gemacht für Roblox ═════ -->
+  <section class="rbx" id="roblox">
+    <div class="rbx-head">
+      <div>
+        <p class="tag mono">GEMACHT FÜR ROBLOX</p>
+        <h2 class="split">Vier Klicks bis <span class="hl">AFK.</span></h2>
+        <p class="sub">Vorlagen auswählen, Hotkey drücken, weggehen. Alles ist schon fertig eingestellt.</p>
+        <ul class="rbx-pts">
+          <li><b>Roblox-Schutz</b> – klickt nur, solange Roblox vorne ist. Alt-Tab? Sofort Pause.</li>
+          <li><b>Anti-AFK im Hintergrund</b> – läuft auch ohne Klicker und tippt nie in andere Programme.</li>
+          <li><b>Ein Knopf für alles aus</b> – der Hauptschalter legt jeden Hotkey still.</li>
+        </ul>
+      </div>
+      <div class="egg3d" id="egg3d" aria-hidden="true"></div>
+    </div>
+    <div class="rbx-grid">
+      <article class="rbx-card tilt">
+        <b class="rbx-big" data-count="1000">1000</b><span class="rbx-unit mono">KLICKS / S</span>
+        <h3>Tap- &amp; +1-Simulatoren</h3>
+        <p>Schneller tappen als jeder Mensch. Streuung und Humanize sorgen auf Wunsch für zufälliges Timing.</p>
+        <span class="chip-tpl mono">Vorlage · Idle-Turbo</span>
+      </article>
+      <article class="rbx-card tilt">
+        <b class="rbx-big">0</b><span class="rbx-unit mono">AFK-KICKS</span>
+        <h3>Nie mehr rausgeworfen</h3>
+        <p>Nach 20 Minuten ohne Eingabe fliegst du raus. Anti-AFK springt im Hintergrund – nur wenn Roblox vorne ist.</p>
+        <span class="chip-tpl mono">Vorlage · Anti-AFK</span>
+      </article>
+      <article class="rbx-card tilt">
+        <b class="rbx-big">E</b><span class="rbx-unit mono">AUTO-TASTE</span>
+        <h3>Sammeln &amp; Eier öffnen</h3>
+        <p>E automatisch drücken oder halten – für Truhen, Eier, Drops und alles, was eine Taste braucht.</p>
+        <span class="chip-tpl mono">Vorlage · Auto-Taste E</span>
+      </article>
+      <article class="rbx-card tilt">
+        <b class="rbx-big">∞</b><span class="rbx-unit mono">MAKRO-RUNDEN</span>
+        <h3>Rebirth- &amp; Farm-Schleifen</h3>
+        <p>Einmal vormachen: zum Feld laufen, farmen, verkaufen, rebirthen. GhostClicker wiederholt es endlos.</p>
+        <span class="chip-tpl mono">Makro · Endlos</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════ Zahlen ═════ -->
+  <section class="strip">
+    <div><b data-count="1000">1000</b><span>Klicks pro Sekunde, driftfrei</span></div>
+    <div><b>ms</b><span>genaues Makro-Timing</span></div>
+    <div><b data-count="0">0</b><span>Tracking, Werbung, Accounts</span></div>
+    <div><b data-count="3">3</b><span>MB klein – kein 100-MB-Monster</span></div>
+  </section>
+
+  <!-- ═════ Funktionen ═════ -->
+  <section class="features" id="features">
+    <h2 class="split">Alles, was ein Autoclicker können muss.<br /><span class="dim">Und ein paar Sachen, die die meisten nicht können.</span></h2>
+
+    <div class="row">
+      <div class="row-txt">
+        <p class="tag mono">KLICKER</p>
+        <h3>Von 1 pro Minute bis 1000 pro Sekunde.</h3>
+        <ul>
+          <li>Hotkey zum <b>Umschalten oder Halten</b> – auch Kombis wie F1 + F3 oder Maus-Seitentasten</li>
+          <li>Maus links/rechts/Mitte, Doppelklick oder <b>Auto-Tastatur</b> (z. B. E zum Sammeln)</li>
+          <li>Fester Punkt mit Streuung, Stopp nach Anzahl oder Zeit, Startverzögerung</li>
+          <li><b>Humanize</b>: Zufall im Takt und echte Klickdauer</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/clicker-de.webp" alt="Klicker-Seite von GhostClicker" loading="lazy" width="1040" height="700" /></div>
+    </div>
+
+    <div class="row flip">
+      <div class="row-txt">
+        <p class="tag mono">MAKROS</p>
+        <h3>Einmal vormachen. Unendlich oft abspielen.</h3>
+        <ul>
+          <li>Nimmt <b>Klicks, Mauswege, Scrollen und Tasten</b> mit exaktem Timing auf</li>
+          <li>Jeder Schritt einzeln bearbeitbar, Spur + Zeitleiste zum Nachsehen</li>
+          <li>Eigener Hotkey pro Makro, Wiederholen oder ∞, Tempo ½× bis 4×</li>
+          <li>Sequenzen auch <b>ohne Aufnahme</b> zusammenbauen, Export &amp; Import</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/macros-de.webp" alt="Makro-Seite von GhostClicker" loading="lazy" width="1040" height="700" /></div>
+    </div>
+
+    <div class="cards">
+      <article class="card tilt">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.5v8M7.2 6.6a7 7 0 1 0 9.6 0" /></svg></div>
+        <h4>Hauptschalter</h4>
+        <p>Ein Klick und kein Hotkey löst mehr aus – GhostClicker bleibt offen, tippt dir aber nicht mehr dazwischen.</p>
+      </article>
+      <article class="card tilt">
+        <div class="ico"><img src="img/icon.webp" alt="" width="24" height="24" /></div>
+        <h4>Live-Anzeige</h4>
+        <p>Kleine Kapsel am Bildschirmrand mit Klicks, echter CPS und Fortschritt. Position, Größe und Deckkraft frei wählbar.</p>
+      </article>
+      <article class="card tilt">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" /></svg></div>
+        <h4>Profile pro Spiel</h4>
+        <p>Jede Einstellung als Profil speichern und mit einem Klick wechseln – mit fertigen Vorlagen zum Start.</p>
+      </article>
+      <article class="card tilt">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg></div>
+        <h4>Dein Look</h4>
+        <p>Akzentfarben, Hintergründe, eigenes Bild, Transparenz in Prozent, Glas-Unschärfe und 3D-Tiefe per Regler.</p>
+      </article>
+      <article class="card tilt">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" /></svg></div>
+        <h4>Statistik</h4>
+        <p>Klickzeit, Klicks und Nutzung pro Tag, Serien und Rekorde – alles lokal auf deinem Rechner.</p>
+      </article>
+      <article class="card tilt">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z" /></svg></div>
+        <h4>Offline &amp; sicher</h4>
+        <p>Kein Account, keine Telemetrie. Tasten werden nur gelesen, wenn du selbst ein Makro aufnimmst.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════ CPS-Test ═════ -->
+  <section class="test" id="test">
+    <div class="test-txt">
+      <p class="tag mono">PROBIER'S AUS</p>
+      <h2 class="split">Wie schnell klickst <span class="hl">du</span>?</h2>
+      <p class="sub">5 Sekunden so schnell klicken wie du kannst. Dann vergleich dich mit GhostClicker.</p>
+      <div class="bars">
+        <div class="bar"><span>Du</span><div><i id="barYou"></i></div><b class="mono" id="cpsYou">–</b></div>
+        <div class="bar ghost"><span>GhostClicker</span><div><i id="barGhost"></i></div><b class="mono">1000</b></div>
+      </div>
+    </div>
+    <button class="pad" id="pad"><span class="pad-ring"></span><span class="pad-lbl" id="padLbl">Hier klicken<br /><small class="mono">Test startet beim ersten Klick</small></span><span class="pad-time mono" id="padTime"></span></button>
+  </section>
+
+  <!-- ═════ Rangliste ═════ -->
+  <section class="ranks" id="rangliste">
+    <div class="ranks-head">
+      <div>
+        <p class="tag mono">LIVE</p>
+        <h2 class="split">Wer klickt am meisten?</h2>
+        <p class="sub">Freiwillige Online-Rangliste – nur mit einem Namen, ohne Account.</p>
+      </div>
+      <div class="seg" id="rkSeg"><button data-m="click_secs" class="on">Klickzeit</button><button data-m="clicks">Klicks</button><button data-m="use_secs">Nutzung</button></div>
+    </div>
+    <ol class="rk" id="rk"><li class="rk-empty">Lädt …</li></ol>
+  </section>
+
+  <!-- ═════ Alle Downloads ═════ -->
+  <section class="all" id="alle">
+    <h2 class="split">Hol dir GhostClicker.</h2>
+    <div class="dl-grid">
+      <a class="dl" data-asset="win-x64.exe" href="#"><b>Windows</b><span>Installer · 64-Bit</span><i class="mono">.exe</i></a>
+      <a class="dl" data-asset="portable.zip" href="#"><b>Windows Portable</b><span>entpacken &amp; starten</span><i class="mono">.zip</i></a>
+      <a class="dl" data-asset="mac-arm64.dmg" href="#"><b>Mac · Apple-Chip</b><span>M1, M2, M3, M4 …</span><i class="mono">.dmg</i></a>
+      <a class="dl" data-asset="mac-x64.dmg" href="#"><b>Mac · Intel</b><span>ältere Macs</span><i class="mono">.dmg</i></a>
+    </div>
+    <p class="fine">Alle Dateien kommen direkt von dieser Seite – kein Umweg, kein Account, nur 3 MB. Welcher Mac? Apfel-Menü → „Über diesen Mac“ → steht dort „Chip Apple M…“, nimm Apple-Chip.</p>
+    <p class="fine"><b>Mac sagt „nicht geöffnet“?</b> Normal bei Gratis-Apps ohne Apple-Abo: auf <b>Fertig</b> klicken, dann <b>Systemeinstellungen → Datenschutz &amp; Sicherheit</b> → ganz unten <b>Trotzdem öffnen</b>. Nur einmal nötig.</p>
+  </section>
+
+  <!-- ═════ FAQ ═════ -->
+  <section class="faq" id="faq">
+    <h2>Fragen</h2>
+    <details><summary>Windows sagt „Der Computer wurde durch Windows geschützt“</summary><p>GhostClicker ist (noch) nicht teuer signiert. Klick auf <b>Weitere Informationen</b> → <b>Trotzdem ausführen</b>. Das passiert nur beim ersten Start.</p></details>
+    <details><summary>Der Mac lässt die App nicht öffnen</summary><p>App in den Programme-Ordner ziehen und öffnen. Meldet der Mac „nicht überprüft“: <b>Systemeinstellungen → Datenschutz &amp; Sicherheit → Trotzdem öffnen</b> (ältere Macs: <b>Rechtsklick → Öffnen</b>). Danach unter <b>Systemeinstellungen → Datenschutz &amp; Sicherheit → Bedienungshilfen</b> GhostClicker einschalten – sonst darf sie keine Klicks senden. Die App zeigt dir das auch mit einem Knopf an.</p></details>
+    <details><summary>Wie schalte ich alles schnell aus?</summary><p>Mit dem <b>Hauptschalter</b> oben in der App oder im Tray-Menü – optional auch mit eigener Taste. Dann reagiert kein Hotkey mehr, bis du wieder einschaltest. Für den Notfall gibt es außerdem die Stopp-Taste (Standard F8).</p></details>
+    <details><summary>Kann ich GhostClicker in Roblox benutzen?</summary><p>GhostClicker drückt nur Maus und Tasten für dich – genau wie du selbst. Es verändert kein Spiel und liest keinen Speicher. Ob Automatisierung erlaubt ist, entscheidet aber jedes Spiel selbst: Lies die Regeln des jeweiligen Spiels, manche Entwickler verbieten es.</p></details>
+    <details><summary>Wie verhindere ich den AFK-Kick?</summary><p>Profil-Menü oben → Vorlage <b>Anti-AFK</b>. GhostClicker drückt dann zweimal pro Minute die Leertaste. Alternativ: Makros → Sequenz bauen → „Anti-AFK: jede Minute springen“.</p></details>
+    <details><summary>Was passiert mit meinen Daten?</summary><p>Einstellungen, Makros und Statistik liegen nur in einer Datei auf deinem Rechner. Nur wenn du der Rangliste beitrittst, werden Name, Klickzeit, Klicks und Nutzungszeit an den Server geschickt – sonst nichts.</p></details>
+  </section>
+</main>
+
+<div class="dl-sheet" id="dlSheet" hidden></div>
+
+<div class="wordmark" aria-hidden="true">GhostClicker</div>
+<footer class="foot">
+  <div class="foot-l"><img src="img/icon.webp" alt="" width="28" height="28" /><span>© 2026 GhostGamesDEV · Nicht mit der Roblox Corporation verbunden. Roblox ist eine Marke der Roblox Corporation.</span></div>
+  <div class="foot-r"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="nutzung.html">Nutzung &amp; Lizenz</a></div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="tour.js" defer></script>
+<script type="module" src="boot.js"></script>
+</body>
+</html>
